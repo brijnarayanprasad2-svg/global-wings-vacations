@@ -50,10 +50,9 @@ export default function Destinations() {
     <section className="destinations-section" id="destinations">
       <div className="destinations-heading">
         <div>
-          <p className="section-eyebrow">EXPLORE THE WORLD</p>
+          <p className="section-eyebrow">EXPLORE INCREDIBLE INDIA</p>
           <h2>
-            Destinations Worth
-            <span> Discovering.</span>
+           Discover India's Beautiful Destinations
           </h2>
           <p className="destinations-subtitle">
             From breathtaking mountains to beautiful beaches,

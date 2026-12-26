@@ -1,4 +1,5 @@
-import { useState } from "react";
+
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   TrainFront,
@@ -70,6 +71,15 @@ function Trains() {
   const [bookingReference, setBookingReference] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
+  const enquiryRef = useRef(null);
+
+  const scrollToEnquiry = () => {
+    enquiryRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
   const handleEnquiry = async (e) => {
     e.preventDefault();
 
@@ -138,19 +148,38 @@ function Trains() {
             plan a comfortable journey across India.
           </p>
 
-          <a href="#train-enquiry" className="trains-hero-btn">
+          <a
+            href="#train-enquiry"
+            className="trains-hero-btn"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToEnquiry();
+            }}
+          >
             Plan Your Journey <ArrowRight size={18} />
           </a>
         </motion.div>
       </section>
 
-      <section className="trains-booking-section" id="train-enquiry">
+      {/* TRAIN ENQUIRY FORM */}
+      <section
+        className="trains-booking-section"
+        id="train-enquiry"
+        ref={enquiryRef}
+        style={{ scrollMarginTop: "110px" }}
+      >
         <div className="trains-section-heading">
           <span>YOUR JOURNEY STARTS HERE</span>
-          <h2>Train Ticket Enquiry</h2>
+
+          <h2>
+            {from && to
+              ? `Train Journey: ${from} to ${to}`
+              : "Plan Your Train Journey"}
+          </h2>
+
           <p>
-            Share your travel details and our team will assist you with
-            your train booking enquiry.
+            Share your departure station, destination and travel date.
+            Our team will assist you with suitable train booking options.
           </p>
         </div>
 
@@ -173,6 +202,7 @@ function Trains() {
                 onChange={(e) => setCustomerName(e.target.value)}
                 minLength={2}
                 maxLength={150}
+                autoComplete="name"
                 required
               />
             </div>
@@ -188,6 +218,7 @@ function Trains() {
                 value={customerEmail}
                 onChange={(e) => setCustomerEmail(e.target.value)}
                 maxLength={255}
+                autoComplete="email"
                 required
               />
             </div>
@@ -204,6 +235,7 @@ function Trains() {
                 onChange={(e) => setCustomerPhone(e.target.value)}
                 minLength={7}
                 maxLength={30}
+                autoComplete="tel"
                 required
               />
             </div>
@@ -275,9 +307,21 @@ function Trains() {
             className="trains-submit-btn"
             disabled={submitting}
           >
-            {submitting ? "Submitting..." : "Send Enquiry"}
+            {submitting ? "Submitting..." : "Send Train Enquiry"}
             {!submitting && <ArrowRight size={18} />}
           </button>
+
+          <p
+            style={{
+              gridColumn: "1 / -1",
+              textAlign: "center",
+              margin: "4px 0 0",
+              lineHeight: 1.7,
+            }}
+          >
+            No online payment required. Share your journey details and
+            our team will contact you with further assistance.
+          </p>
 
           {successMessage && (
             <div
@@ -316,6 +360,7 @@ function Trains() {
         </motion.form>
       </section>
 
+      {/* SERVICES */}
       <section className="trains-services-section">
         <div className="trains-section-heading">
           <span>TRAVEL WITH CONFIDENCE</span>
@@ -351,6 +396,7 @@ function Trains() {
         </div>
       </section>
 
+      {/* BENEFITS */}
       <section className="trains-benefits-section">
         <div className="trains-section-heading">
           <span>WHY TRAVEL WITH US</span>
@@ -374,6 +420,7 @@ function Trains() {
         </div>
       </section>
 
+      {/* FINAL CTA */}
       <section className="trains-cta-section">
         <span>LET'S PLAN YOUR NEXT JOURNEY</span>
         <h2>Ready to Explore India by Train?</h2>
@@ -381,8 +428,15 @@ function Trains() {
           Tell us where you want to go. We will help you plan your
           railway journey.
         </p>
-        <a href="mailto:globalwingsvacations@gmail.com">
-          Contact Our Team <ArrowRight size={18} />
+
+        <a
+          href="#train-enquiry"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToEnquiry();
+          }}
+        >
+          Plan Your Train Journey <ArrowRight size={18} />
         </a>
       </section>
     </main>

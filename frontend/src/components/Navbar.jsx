@@ -1,7 +1,5 @@
-
 import { useState } from "react";
 import {
-  Globe2,
   Home,
   Car,
   Plane,
@@ -13,11 +11,13 @@ import {
   Menu,
   X,
   ArrowRight,
+  MapPin,
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 const navigation = [
   { name: "Home", icon: Home, href: "/", end: true },
+  { name: "Destinations", icon: MapPin, href: "/destinations" },
   { name: "Vehicle Rentals", icon: Car, href: "/rentals" },
   { name: "Flights", icon: Plane, href: "/flights" },
   { name: "Trains", icon: TrainFront, href: "/trains" },
@@ -33,10 +33,11 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <NavLink to="/" className="brand" onClick={() => setMenuOpen(false)}>
-        <div className="brand-logo">
-          <Globe2 size={34} />
-          <span className="brand-plane">✈</span>
-        </div>
+        <img
+          src="/logo1.jpeg"
+          alt="Global Wings Vacations"
+          className="brand-logo-image"
+        />
 
         <div className="brand-text">
           <strong>GLOBAL WINGS</strong>

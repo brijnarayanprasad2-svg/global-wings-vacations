@@ -51,7 +51,6 @@ app.use("/api/admin/bookings", bookingStatusRoutes);
 // Protected Quotation API
 app.use("/api/admin/bookings", quoteRoutes);
 
-app.use("/api/admin/bookings", adminBookingRoutes);
 
 // Protected Admin Contact Enquiries API
 app.use("/api/admin/contact-enquiries", adminContactRoutes);

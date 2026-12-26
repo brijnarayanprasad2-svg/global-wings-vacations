@@ -1,12 +1,12 @@
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   MapPin,
   CalendarDays,
   Users,
   ArrowRight,
-  Globe2,
   Heart,
   Mountain,
   Compass,
@@ -23,22 +23,16 @@ const tourCategories = [
   {
     icon: MapPin,
     title: "Domestic Holidays",
+    packageType: "Domestic Holiday",
     description:
       "Discover India's beautiful destinations, rich culture and unforgettable experiences.",
     image:
       "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1000&q=85",
   },
   {
-    icon: Globe2,
-    title: "International Tours",
-    description:
-      "Explore breathtaking destinations and experience the beauty of the world.",
-    image:
-      "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1000&q=85",
-  },
-  {
     icon: Mountain,
     title: "Adventure Holidays",
+    packageType: "Adventure Holiday",
     description:
       "Add excitement to your journey with thrilling outdoor adventures and nature escapes.",
     image:
@@ -47,22 +41,25 @@ const tourCategories = [
   {
     icon: Heart,
     title: "Honeymoon Getaways",
+    packageType: "Honeymoon Getaway",
     description:
-      "Celebrate special moments with romantic escapes and beautiful destinations.",
+      "Celebrate special moments with romantic escapes and beautiful Indian destinations.",
     image:
       "https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?auto=format&fit=crop&w=1000&q=85",
   },
   {
     icon: Users,
     title: "Family Vacations",
+    packageType: "Family Vacation",
     description:
-      "Create lasting memories with thoughtfully planned family holidays.",
+      "Create lasting memories with thoughtfully planned family holidays across India.",
     image:
       "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=85",
   },
   {
     icon: Compass,
     title: "Customised Tours",
+    packageType: "Customised Tour",
     description:
       "Your travel style, your destinations and a journey planned around you.",
     image:
@@ -92,6 +89,9 @@ const reasons = [
 ];
 
 function TourPackages() {
+  const [searchParams] = useSearchParams();
+  const enquiryRef = useRef(null);
+
   const [destination, setDestination] = useState("");
   const [travelDate, setTravelDate] = useState("");
   const [travellers, setTravellers] = useState("2");
@@ -105,6 +105,39 @@ function TourPackages() {
   const [successMessage, setSuccessMessage] = useState("");
   const [bookingReference, setBookingReference] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
+
+  // Scroll smoothly to the enquiry form.
+  const scrollToEnquiry = () => {
+    enquiryRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
+  // Automatically fill the destination and open the form
+  // when a user arrives from the Destinations page.
+  useEffect(() => {
+    const selectedDestination = searchParams.get("destination");
+
+    if (selectedDestination) {
+      setDestination(selectedDestination);
+
+      const scrollTimer = window.setTimeout(() => {
+        scrollToEnquiry();
+      }, 500);
+
+      return () => window.clearTimeout(scrollTimer);
+    }
+  }, [searchParams]);
+
+  // Handle clicks on individual tour category cards.
+  const handleCategoryClick = (selectedPackageType) => {
+    setPackageType(selectedPackageType);
+
+    window.setTimeout(() => {
+      scrollToEnquiry();
+    }, 100);
+  };
 
   const handleEnquiry = async (e) => {
     e.preventDefault();
@@ -169,8 +202,9 @@ function TourPackages() {
           </h1>
 
           <p>
-            From breathtaking landscapes to extraordinary international
-            escapes, discover journeys that stay with you forever.
+            From the majestic Himalayas to beautiful beaches, royal palaces and
+            peaceful backwaters, discover the incredible beauty of India with
+            journeys made for you.
           </p>
 
           <a href="#explore-packages" className="tour-packages-hero-btn">
@@ -189,7 +223,8 @@ function TourPackages() {
           <h2>Journeys Made for Every Traveller.</h2>
           <p>
             Whether you dream of mountain adventures, romantic escapes or
-            discovering new countries, we help bring your travel dreams to life.
+            discovering beautiful places across India, we help bring your
+            travel dreams to life.
           </p>
         </div>
 
@@ -207,8 +242,13 @@ function TourPackages() {
                 transition={{ duration: 0.5, delay: index * 0.08 }}
               >
                 <div className="tour-package-image">
-                  <img src={category.image} alt={category.title} />
+                  <img
+                    src={category.image}
+                    alt={category.title}
+                    loading="lazy"
+                  />
                   <div className="tour-package-image-overlay" />
+
                   <span className="tour-package-icon">
                     <Icon size={21} />
                   </span>
@@ -218,7 +258,12 @@ function TourPackages() {
                   <h3>{category.title}</h3>
                   <p>{category.description}</p>
 
-                  <a href="#tour-enquiry">
+                  <a
+                    href="#tour-enquiry"
+                    onClick={() =>
+                      handleCategoryClick(category.packageType)
+                    }
+                  >
                     Plan This Journey <ArrowRight size={16} />
                   </a>
                 </div>
@@ -228,18 +273,32 @@ function TourPackages() {
         </div>
       </section>
 
-      <section className="tour-packages-enquiry" id="tour-enquiry">
+      <section
+        className="tour-packages-enquiry"
+        id="tour-enquiry"
+        ref={enquiryRef}
+        style={{ scrollMarginTop: "110px" }}
+      >
         <div className="tour-enquiry-content">
           <span>LET'S PLAN SOMETHING SPECIAL</span>
-          <h2>Where Would You Like to Go?</h2>
+
+          <h2>
+            {destination
+              ? `Plan Your Trip to ${destination}`
+              : `Plan Your ${packageType}`}
+          </h2>
+
           <p>
-            Share your travel preferences and let our team help you plan
-            your next unforgettable holiday.
+            Share your travel preferences and our team will help you plan your
+            next unforgettable holiday. Fill in the details below and we will
+            get in touch with you.
           </p>
 
           <div className="tour-enquiry-note">
             <Sparkles size={19} />
-            <span>Every great journey begins with an idea.</span>
+            <span>
+              Just share your details. Our travel team will contact you.
+            </span>
           </div>
         </div>
 
@@ -251,13 +310,22 @@ function TourPackages() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h3>Plan Your Trip</h3>
-          <p>Tell us a little about your dream holiday.</p>
+          <h3>
+            {destination
+              ? `Enquire About ${destination}`
+              : "Start Planning Your Journey"}
+          </h3>
+
+          <p>
+            Complete this short form to share your travel requirements.
+          </p>
 
           <div className="tour-enquiry-field">
             <label>Full Name</label>
+
             <div className="tour-enquiry-input">
               <User size={18} />
+
               <input
                 type="text"
                 placeholder="Enter your full name"
@@ -272,8 +340,10 @@ function TourPackages() {
 
           <div className="tour-enquiry-field">
             <label>Email Address</label>
+
             <div className="tour-enquiry-input">
               <Mail size={18} />
+
               <input
                 type="email"
                 placeholder="Enter your email address"
@@ -287,8 +357,10 @@ function TourPackages() {
 
           <div className="tour-enquiry-field">
             <label>Phone Number</label>
+
             <div className="tour-enquiry-input">
               <Phone size={18} />
+
               <input
                 type="tel"
                 placeholder="Enter your phone number"
@@ -303,8 +375,10 @@ function TourPackages() {
 
           <div className="tour-enquiry-field">
             <label>Destination</label>
+
             <div className="tour-enquiry-input">
               <MapPin size={18} />
+
               <input
                 type="text"
                 placeholder="Where do you want to go?"
@@ -318,8 +392,10 @@ function TourPackages() {
 
           <div className="tour-enquiry-field">
             <label>Travel Date</label>
+
             <div className="tour-enquiry-input">
               <CalendarDays size={18} />
+
               <input
                 type="date"
                 value={travelDate}
@@ -332,12 +408,13 @@ function TourPackages() {
 
           <div className="tour-enquiry-field">
             <label>Package Type</label>
+
             <select
               value={packageType}
               onChange={(e) => setPackageType(e.target.value)}
             >
               <option>Domestic Holiday</option>
-              <option>International Tour</option>
+              <option>India Discovery Tour</option>
               <option>Adventure Holiday</option>
               <option>Honeymoon Getaway</option>
               <option>Family Vacation</option>
@@ -347,8 +424,10 @@ function TourPackages() {
 
           <div className="tour-enquiry-field">
             <label>Number of Travellers</label>
+
             <div className="tour-enquiry-input">
               <Users size={18} />
+
               <select
                 value={travellers}
                 onChange={(e) => setTravellers(e.target.value)}
@@ -411,7 +490,9 @@ function TourPackages() {
       <section className="tour-packages-reasons">
         <div className="tour-packages-section-heading">
           <span>THE GLOBAL WINGS EXPERIENCE</span>
+
           <h2>More Than Just a Holiday.</h2>
+
           <p>
             We believe every journey should be memorable, comfortable and
             thoughtfully planned.
@@ -427,6 +508,7 @@ function TourPackages() {
                 <div className="tour-reason-icon">
                   <Icon size={25} />
                 </div>
+
                 <h3>{reason.title}</h3>
                 <p>{reason.description}</p>
               </div>
@@ -437,10 +519,13 @@ function TourPackages() {
 
       <section className="tour-packages-cta">
         <span>YOUR NEXT ADVENTURE AWAITS</span>
+
         <h2>Let's Make Your Travel Dreams Real.</h2>
+
         <p>
-          The world is full of beautiful places. Let's discover your next one.
+          India is full of beautiful places. Let's discover your next one.
         </p>
+
         <a href="mailto:globalwingsvacations@gmail.com">
           Talk to Our Travel Team <ArrowRight size={18} />
         </a>

@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   Mountain,
@@ -116,6 +115,8 @@ const getTodayDate = () => {
 };
 
 function Adventures() {
+  const enquiryRef = useRef(null);
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -129,6 +130,13 @@ function Adventures() {
   const [bookingReference, setBookingReference] = useState("");
   const [error, setError] = useState("");
 
+  const scrollToEnquiry = () => {
+    enquiryRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
   const handleActivityChange = (selectedActivity) => {
     const selected = adventureExperiences.find(
       (item) => item.title === selectedActivity
@@ -136,6 +144,17 @@ function Adventures() {
 
     setActivity(selectedActivity);
     setDestination(selected?.location || "");
+  };
+
+  const handleAdventureEnquiry = (selectedActivity) => {
+    handleActivityChange(selectedActivity);
+    setSuccess("");
+    setBookingReference("");
+    setError("");
+
+    setTimeout(() => {
+      scrollToEnquiry();
+    }, 150);
   };
 
   const handleEnquiry = async (e) => {
@@ -270,10 +289,9 @@ function Adventures() {
                   <a
                     href="#adventure-enquiry"
                     className="adventure-card-link"
-                    onClick={() => {
-                      handleActivityChange(adventure.title);
-                      setSuccess("");
-                      setError("");
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleAdventureEnquiry(adventure.title);
                     }}
                   >
                     Enquire Now <ArrowRight size={16} />
@@ -285,23 +303,35 @@ function Adventures() {
         </div>
       </section>
 
-      <section className="adventures-enquiry" id="adventure-enquiry">
+      <section
+        className="adventures-enquiry"
+        id="adventure-enquiry"
+        ref={enquiryRef}
+        style={{ scrollMarginTop: "110px" }}
+      >
         <div className="adventures-enquiry-content">
           <span>LET'S PLAN YOUR EXPERIENCE</span>
           <h2>
-            Your Next Adventure
+            {activity
+              ? `Plan Your ${activity}`
+              : "Your Next Adventure"}
             <br />
             Starts Here.
           </h2>
           <p>
-            Tell us what kind of adventure you are looking for. Our team will
-            help you plan your experience.
+            {activity
+              ? `Tell us about your ${activity.toLowerCase()} plans. Our team will help you organise your experience.`
+              : "Tell us what kind of adventure you are looking for. Our team will help you plan your experience."}
           </p>
         </div>
 
         <form className="adventures-form" onSubmit={handleEnquiry}>
-          <h3>Plan Your Adventure</h3>
-          <p>Share a few details to get started.</p>
+          <h3>
+            {activity ? `${activity} Enquiry` : "Plan Your Adventure"}
+          </h3>
+          <p>
+            Fill in your details and our team will help you plan your adventure.
+          </p>
 
           <div className="adventures-form-field">
             <label htmlFor="adventure-name">Your Name</label>
@@ -433,7 +463,7 @@ function Adventures() {
             className="adventures-submit-btn"
             disabled={loading}
           >
-            {loading ? "Submitting..." : "Send Enquiry"}
+            {loading ? "Submitting..." : "Send Adventure Enquiry"}
             {!loading && <ArrowRight size={18} />}
           </button>
 
@@ -482,7 +512,13 @@ function Adventures() {
           Explore new places, embrace new experiences and make every journey
           count.
         </p>
-        <a href="#adventure-enquiry">
+        <a
+          href="#adventure-enquiry"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToEnquiry();
+          }}
+        >
           Plan Your Adventure <ArrowRight size={18} />
         </a>
       </section>

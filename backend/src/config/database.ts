@@ -1,18 +1,23 @@
-
 import "dotenv/config";
 
 import mysql from "mysql2/promise";
 
-const db = mysql.createPool({
-  host: process.env.DB_HOST || "localhost",
-  port: Number(process.env.DB_PORT) || 3306,
-  user: process.env.DB_USER || "",
-  password: process.env.DB_PASSWORD || "",
-  database: process.env.DB_NAME || "",
-  waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0,
-});
+// Use Hostinger DATABASE_URL in production.
+// Use individual DB variables for local development.
+const databaseUrl = process.env.DATABASE_URL;
+
+const db = databaseUrl
+  ? mysql.createPool(databaseUrl)
+  : mysql.createPool({
+      host: process.env.DB_HOST || "127.0.0.1",
+      port: Number(process.env.DB_PORT) || 3306,
+      user: process.env.DB_USER || "",
+      password: process.env.DB_PASSWORD || "",
+      database: process.env.DB_NAME || "",
+      waitForConnections: true,
+      connectionLimit: 10,
+      queueLimit: 0,
+    });
 
 export const testDatabaseConnection = async (): Promise<boolean> => {
   try {

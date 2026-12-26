@@ -1,10 +1,3 @@
-
-CREATE DATABASE IF NOT EXISTS gwv_booking
-CHARACTER SET utf8mb4
-COLLATE utf8mb4_unicode_ci;
-
-USE gwv_booking;
-
 -- 1. ADMIN USERS
 CREATE TABLE IF NOT EXISTS admin_users (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -91,3 +84,25 @@ CREATE TABLE IF NOT EXISTS booking_quotes (
 );
 
 -- DATABASE SCHEMA COMPLETED
+-- 4. CONTACT ENQUIRIES
+CREATE TABLE IF NOT EXISTS contact_enquiries (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+
+    customer_name VARCHAR(150) NOT NULL,
+    customer_email VARCHAR(255) NOT NULL,
+    customer_phone VARCHAR(30) NULL,
+
+    subject VARCHAR(150) NOT NULL,
+    message TEXT NOT NULL,
+
+    status ENUM('new', 'read', 'replied')
+        NOT NULL DEFAULT 'new',
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    INDEX idx_contact_email (customer_email),
+    INDEX idx_contact_status (status),
+    INDEX idx_contact_created_at (created_at)
+);

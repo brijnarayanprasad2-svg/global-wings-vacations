@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 import {
   MapPin,
@@ -11,25 +10,28 @@ import {
 
 const destinations = [
   {
-    name: "Maldives",
-    subtitle: "Island Paradise",
-    region: "INDIAN OCEAN",
+    name: "Kashmir",
+    subtitle: "Paradise on Earth",
+    region: "JAMMU & KASHMIR",
     image:
-      "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=700&q=85",
+      "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=900&q=85",
+    link: "/tour-packages?destination=Jammu%20%26%20Kashmir",
   },
   {
-    name: "Paris",
-    subtitle: "City of Love",
-    region: "FRANCE",
+    name: "Kerala",
+    subtitle: "God's Own Country",
+    region: "SOUTH INDIA",
     image:
-      "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=700&q=85",
+      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=85",
+    link: "/tour-packages?destination=Kerala",
   },
   {
-    name: "Switzerland",
-    subtitle: "Alpine Beauty",
-    region: "EUROPE",
+    name: "Rajasthan",
+    subtitle: "Land of Royal Heritage",
+    region: "WEST INDIA",
     image:
-      "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=700&q=85",
+      "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=900&q=85",
+    link: "/tour-packages?destination=Rajasthan",
   },
 ];
 
@@ -46,7 +48,7 @@ export default function Hero() {
           transition={{ duration: 0.8 }}
         >
           <p className="hero-eyebrow">
-            <span /> TRAVEL · EXPLORE · DISCOVER
+            <span /> DISCOVER INDIA · EXPLORE · EXPERIENCE
           </p>
 
           <h1>
@@ -54,15 +56,16 @@ export default function Hero() {
             <span>VACATIONS</span>
           </h1>
 
-          <h2>Explore Beyond Boundaries.</h2>
+          <h2>Explore Incredible India.</h2>
 
           <p className="hero-description">
-            Discover extraordinary destinations and create
-            unforgettable memories with every journey.
+            From the mighty Himalayas to tropical beaches and royal
+            heritage, discover the incredible beauty of India with
+            unforgettable journeys.
           </p>
 
-          <a href="#services" className="hero-explore-btn">
-            Explore Our World <ArrowRight size={18} />
+          <a href="/destinations" className="hero-explore-btn">
+            Explore India <ArrowRight size={18} />
           </a>
 
           <div className="hero-trust">
@@ -97,10 +100,14 @@ export default function Hero() {
                 <Bookmark size={17} />
               </button>
 
-              <div className="hero-destination-info">
+              <a
+                href={destination.link}
+                className="hero-destination-info"
+                aria-label={`Explore ${destination.name}`}
+              >
                 <h3>{destination.name}</h3>
                 <p>{destination.subtitle}</p>
-              </div>
+              </a>
             </motion.article>
           ))}
         </div>
@@ -119,7 +126,7 @@ export default function Hero() {
             <strong>Where to?</strong>
             <input
               type="text"
-              placeholder="Search destination"
+              placeholder="Search Indian destinations"
               aria-label="Destination"
             />
           </span>
@@ -129,10 +136,7 @@ export default function Hero() {
           <CalendarDays size={23} />
           <span>
             <strong>When?</strong>
-            <input
-              type="date"
-              aria-label="Travel date"
-            />
+            <input type="date" aria-label="Travel date" />
           </span>
         </label>
 
@@ -150,7 +154,7 @@ export default function Hero() {
           </span>
         </label>
 
-        <a href="/tour-packages" className="hero-search-btn">
+        <a href="/destinations" className="hero-search-btn">
           <Search size={19} />
           Explore Trips
         </a>
@@ -159,7 +163,7 @@ export default function Hero() {
       <div className="hero-bottom-note">
         <span>01</span>
         <span className="hero-bottom-line" />
-        <span>EXPLORE THE EXTRAORDINARY</span>
+        <span>EXPLORE INCREDIBLE INDIA</span>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   Hotel,
@@ -23,6 +23,7 @@ const stayCategories = [
   {
     icon: Hotel,
     title: "Luxury Hotels",
+    roomType: "Luxury Hotel",
     description:
       "Experience exceptional hospitality, elegant spaces and premium comfort.",
     image:
@@ -31,6 +32,7 @@ const stayCategories = [
   {
     icon: Waves,
     title: "Beach Resorts",
+    roomType: "Beach Resort",
     description:
       "Wake up to beautiful ocean views and relaxing coastal experiences.",
     image:
@@ -39,6 +41,7 @@ const stayCategories = [
   {
     icon: Mountain,
     title: "Mountain Resorts",
+    roomType: "Mountain Resort",
     description:
       "Enjoy peaceful mountain escapes surrounded by breathtaking scenery.",
     image:
@@ -47,6 +50,7 @@ const stayCategories = [
   {
     icon: Users,
     title: "Family Stays",
+    roomType: "Family Stay",
     description: "Find welcoming accommodation for memorable family holidays.",
     image:
       "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=85",
@@ -54,6 +58,7 @@ const stayCategories = [
   {
     icon: Heart,
     title: "Romantic Stays",
+    roomType: "Romantic Stay",
     description:
       "Discover intimate escapes designed for special moments together.",
     image:
@@ -62,6 +67,7 @@ const stayCategories = [
   {
     icon: Sparkles,
     title: "Boutique Hotels",
+    roomType: "Boutique Hotel",
     description:
       "Explore distinctive stays with character, charm and personalised hospitality.",
     image:
@@ -104,6 +110,26 @@ function Hotels() {
   const [successMessage, setSuccessMessage] = useState("");
   const [bookingReference, setBookingReference] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
+
+  const enquiryRef = useRef(null);
+
+  const scrollToEnquiry = () => {
+    enquiryRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
+  const handleStayEnquiry = (selectedRoomType) => {
+    setRoomType(selectedRoomType);
+    setSuccessMessage("");
+    setBookingReference("");
+    setErrorMessage("");
+
+    setTimeout(() => {
+      scrollToEnquiry();
+    }, 100);
+  };
 
   const handleEnquiry = async (e) => {
     e.preventDefault();
@@ -152,6 +178,7 @@ function Hotels() {
 
   return (
     <main className="hotels-page">
+      {/* HERO */}
       <section className="hotels-hero">
         <div className="hotels-hero-overlay" />
 
@@ -161,7 +188,9 @@ function Hotels() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <span className="hotels-eyebrow">RELAX · RECHARGE · EXPERIENCE</span>
+          <span className="hotels-eyebrow">
+            RELAX · RECHARGE · EXPERIENCE
+          </span>
 
           <h1>
             Stay Somewhere
@@ -170,11 +199,18 @@ function Hotels() {
           </h1>
 
           <p>
-            From luxurious escapes to peaceful retreats, discover stays that
-            make every journey even more memorable.
+            From luxurious escapes to peaceful retreats across India,
+            discover stays that make every journey even more memorable.
           </p>
 
-          <a href="#hotel-enquiry" className="hotels-hero-btn">
+          <a
+            href="#hotel-enquiry"
+            className="hotels-hero-btn"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToEnquiry();
+            }}
+          >
             Find Your Perfect Stay <ArrowRight size={18} />
           </a>
         </motion.div>
@@ -184,6 +220,7 @@ function Hotels() {
         </div>
       </section>
 
+      {/* STAY CATEGORIES */}
       <section className="hotels-intro" id="explore-stays">
         <div className="hotels-section-heading">
           <span>DISCOVER YOUR PERFECT STAY</span>
@@ -220,7 +257,13 @@ function Hotels() {
                   <h3>{category.title}</h3>
                   <p>{category.description}</p>
 
-                  <a href="#hotel-enquiry">
+                  <a
+                    href="#hotel-enquiry"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleStayEnquiry(category.roomType);
+                    }}
+                  >
                     Explore Stays <ArrowRight size={16} />
                   </a>
                 </div>
@@ -230,10 +273,22 @@ function Hotels() {
         </div>
       </section>
 
-      <section className="hotels-enquiry" id="hotel-enquiry">
+      {/* HOTEL ENQUIRY */}
+      <section
+        className="hotels-enquiry"
+        id="hotel-enquiry"
+        ref={enquiryRef}
+        style={{ scrollMarginTop: "110px" }}
+      >
         <div className="hotels-enquiry-content">
           <span>YOUR COMFORT IS OUR PRIORITY</span>
-          <h2>Let's Find Your Perfect Stay.</h2>
+
+          <h2>
+            {roomType === "Luxury Hotel"
+              ? "Find Your Perfect Luxury Stay."
+              : `Explore Your ${roomType} Options.`}
+          </h2>
+
           <p>
             Tell us where you are travelling and what kind of stay you prefer.
             Our team will assist you with your accommodation enquiry.
@@ -253,8 +308,16 @@ function Hotels() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h3>Hotel Booking Enquiry</h3>
-          <p>Share your accommodation requirements.</p>
+          <h3>
+            {roomType === "Luxury Hotel"
+              ? "Hotel Booking Enquiry"
+              : `${roomType} Enquiry`}
+          </h3>
+
+          <p>
+            Share a few details and our team will help you explore suitable
+            accommodation options.
+          </p>
 
           <div className="hotels-form-field">
             <label>Full Name</label>
@@ -267,6 +330,7 @@ function Hotels() {
                 onChange={(e) => setCustomerName(e.target.value)}
                 minLength={2}
                 maxLength={150}
+                autoComplete="name"
                 required
               />
             </div>
@@ -282,6 +346,7 @@ function Hotels() {
                 value={customerEmail}
                 onChange={(e) => setCustomerEmail(e.target.value)}
                 maxLength={255}
+                autoComplete="email"
                 required
               />
             </div>
@@ -298,6 +363,7 @@ function Hotels() {
                 onChange={(e) => setCustomerPhone(e.target.value)}
                 minLength={7}
                 maxLength={30}
+                autoComplete="tel"
                 required
               />
             </div>
@@ -346,17 +412,19 @@ function Hotels() {
                   type="date"
                   value={checkOut}
                   onChange={(e) => setCheckOut(e.target.value)}
-                  min={checkIn
-                    ? (() => {
-                        const date = new Date(`${checkIn}T00:00:00`);
-                        date.setDate(date.getDate() + 1);
-                        return [
-                          date.getFullYear(),
-                          String(date.getMonth() + 1).padStart(2, "0"),
-                          String(date.getDate()).padStart(2, "0"),
-                        ].join("-");
-                      })()
-                    : new Date().toISOString().split("T")[0]}
+                  min={
+                    checkIn
+                      ? (() => {
+                          const date = new Date(`${checkIn}T00:00:00`);
+                          date.setDate(date.getDate() + 1);
+                          return [
+                            date.getFullYear(),
+                            String(date.getMonth() + 1).padStart(2, "0"),
+                            String(date.getDate()).padStart(2, "0"),
+                          ].join("-");
+                        })()
+                      : new Date().toISOString().split("T")[0]
+                  }
                   required
                 />
               </div>
@@ -404,11 +472,15 @@ function Hotels() {
             {!submitting && <ArrowRight size={18} />}
           </button>
 
+          <p style={{ lineHeight: 1.7, margin: "4px 0 0" }}>
+            No online payment required. Our team will contact you with
+            suitable accommodation options.
+          </p>
+
           {successMessage && (
             <div
               role="status"
               style={{
-                gridColumn: "1 / -1",
                 padding: "16px",
                 borderRadius: "12px",
                 background: "#e8f7ef",
@@ -428,7 +500,6 @@ function Hotels() {
             <div
               role="alert"
               style={{
-                gridColumn: "1 / -1",
                 padding: "14px",
                 borderRadius: "12px",
                 background: "#fff0f0",
@@ -441,6 +512,7 @@ function Hotels() {
         </motion.form>
       </section>
 
+      {/* BENEFITS */}
       <section className="hotels-benefits">
         <div className="hotels-section-heading">
           <span>THE GLOBAL WINGS EXPERIENCE</span>
@@ -465,13 +537,22 @@ function Hotels() {
         </div>
       </section>
 
+      {/* FINAL CTA */}
       <section className="hotels-cta">
         <span>MAKE YOURSELF AT HOME, ANYWHERE.</span>
         <h2>Every Great Journey Deserves a Great Stay.</h2>
-        <p>Let us help you discover accommodation for your next adventure.</p>
+        <p>
+          Let us help you discover accommodation for your next adventure.
+        </p>
 
-        <a href="mailto:globalwingsvacations@gmail.com">
-          Contact Our Travel Team <ArrowRight size={18} />
+        <a
+          href="#hotel-enquiry"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToEnquiry();
+          }}
+        >
+          Find Your Perfect Stay <ArrowRight size={18} />
         </a>
       </section>
     </main>

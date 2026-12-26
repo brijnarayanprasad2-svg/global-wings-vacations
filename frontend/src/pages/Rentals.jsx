@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   CarFront,
@@ -58,6 +58,8 @@ const getTodayDate = () => {
 };
 
 function Rentals() {
+  const enquiryRef = useRef(null);
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -77,9 +79,29 @@ function Rentals() {
     (vehicle) => vehicle.title === category
   );
 
+  // Smoothly scroll to the rental enquiry form.
+  const scrollToEnquiry = () => {
+    enquiryRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
   const handleCategoryChange = (value) => {
     setCategory(value);
     setVehicleType("");
+  };
+
+  // Select a vehicle category and open the enquiry form.
+  const handleVehicleEnquiry = (vehicleTitle) => {
+    handleCategoryChange(vehicleTitle);
+    setSuccess("");
+    setBookingReference("");
+    setError("");
+
+    window.setTimeout(() => {
+      scrollToEnquiry();
+    }, 150);
   };
 
   const handleEnquiry = async (e) => {
@@ -113,7 +135,8 @@ function Rentals() {
       });
 
       setSuccess(
-        result.message || "Your vehicle rental enquiry was submitted successfully!"
+        result.message ||
+          "Your vehicle rental enquiry was submitted successfully!"
       );
 
       setBookingReference(result.booking_reference);
@@ -233,12 +256,7 @@ function Rentals() {
                 <a
                   className="rental-card-link"
                   href="#rental-enquiry"
-                  onClick={() => {
-                    handleCategoryChange(vehicle.title);
-                    setSuccess("");
-                    setBookingReference("");
-                    setError("");
-                  }}
+                  onClick={() => handleVehicleEnquiry(vehicle.title)}
                 >
                   Enquire Now <ArrowRight size={17} />
                 </a>
@@ -249,25 +267,38 @@ function Rentals() {
       </section>
 
       {/* RENTAL BOOKING FORM */}
-      <section className="rentals-enquiry" id="rental-enquiry">
+      <section
+        className="rentals-enquiry"
+        id="rental-enquiry"
+        ref={enquiryRef}
+        style={{ scrollMarginTop: "110px" }}
+      >
         <div className="rentals-enquiry-content">
           <span>LET'S PLAN YOUR JOURNEY</span>
 
           <h2>
-            Your Perfect Ride
-            <br />
-            Starts Here.
+            {category
+              ? `Enquire About ${category}`
+              : "Your Perfect Ride Starts Here."}
           </h2>
 
           <p>
             Share your vehicle requirements and travel details. Our team will
-            contact you with suitable rental options.
+            contact you with suitable rental options. Fill in the form to get
+            started.
           </p>
         </div>
 
         <form className="rentals-form" onSubmit={handleEnquiry}>
-          <h3>Book Your Vehicle</h3>
-          <p>Share a few details to get started.</p>
+          <h3>
+            {category ? `Book Your ${category}` : "Book Your Vehicle"}
+          </h3>
+
+          <p>
+            {category
+              ? `You selected ${category}. Complete the details below to send your enquiry.`
+              : "Select your preferred vehicle and share a few details to get started."}
+          </p>
 
           <div className="rentals-form-field">
             <label htmlFor="rental-name">Your Name</label>
@@ -336,7 +367,9 @@ function Rentals() {
               required
             >
               <option value="">
-                {selectedCategory ? "Select vehicle type" : "Select category first"}
+                {selectedCategory
+                  ? "Select vehicle type"
+                  : "Select category first"}
               </option>
               {selectedCategory?.types.map((type) => (
                 <option key={type} value={type}>
@@ -499,7 +532,15 @@ function Rentals() {
           suitable vehicle options.
         </p>
 
-        <a href="#rental-enquiry">
+        <a
+          href="#rental-enquiry"
+          onClick={() => {
+            setSuccess("");
+            setBookingReference("");
+            setError("");
+            window.setTimeout(scrollToEnquiry, 150);
+          }}
+        >
           Send Your Enquiry <ArrowRight size={18} />
         </a>
       </section>

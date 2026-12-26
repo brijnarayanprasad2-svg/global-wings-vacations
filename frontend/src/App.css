@@ -36,17 +36,19 @@
   flex-shrink: 0;
 }
 
-.brand-logo {
-  position: relative;
-  color: #1887a8;
-}
+.brand-logo-image {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
 
-.brand-plane {
-  position: absolute;
-  top: -7px;
-  right: -10px;
-  color: #d9a63f;
-  font-size: 19px;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 5px;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+
+  box-shadow: 0 3px 12px rgba(24, 135, 168, 0.14);
 }
 
 .brand-text strong {
@@ -5116,5 +5118,546 @@
 
   .admin-login-heading h2 {
     font-size: 24px;
+  }
+}
+
+/* =========================================
+   INDIA DESTINATIONS PAGE
+========================================= */
+
+.india-destinations-page {
+  background: #f5fafb;
+  color: #183b49;
+  min-height: 100vh;
+  padding-bottom: 70px;
+}
+
+.india-explore-hero {
+  min-height: 590px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(8, 37, 48, 0.76), rgba(8, 37, 48, 0.12)),
+    url("https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=2000&q=85")
+    center 48% / cover no-repeat;
+  border-radius: 0 0 38px 38px;
+}
+
+.india-explore-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(10, 37, 47, 0.3), transparent 65%);
+}
+
+.india-explore-content {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, 90%);
+  margin: 80px auto 35px;
+  color: #fff;
+}
+
+.india-explore-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(12px);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.india-explore-content h1 {
+  max-width: 750px;
+  margin: 24px 0 18px;
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.india-explore-content h1 span {
+  color: #f2d49a;
+}
+
+.india-explore-content p {
+  max-width: 590px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.india-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 22px;
+  padding: 15px 24px;
+  border-radius: 30px;
+  background: #e7c58b;
+  color: #173b49;
+  font-weight: 800;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.india-explore-btn:hover {
+  transform: translateY(-4px);
+  background: #f5dba9;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.india-hero-caption {
+  position: absolute;
+  right: 5%;
+  bottom: 28px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.india-destination-directory {
+  width: min(1180px, 90%);
+  margin: 75px auto 0;
+}
+
+.india-directory-heading {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.india-directory-heading h2 {
+  margin: 10px 0;
+  color: #173e4d;
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 800;
+}
+
+.india-directory-heading p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #6b8189;
+  line-height: 1.7;
+}
+
+.india-directory-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.india-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(360px, 100%);
+  padding: 13px 16px;
+  border: 1px solid #dce9eb;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #789099;
+  box-shadow: 0 5px 20px rgba(28, 73, 86, 0.04);
+}
+
+.india-search-box input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #173e4d;
+  font: inherit;
+}
+
+.india-sort-control {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #627d86;
+  font-size: 13px;
+}
+
+.india-sort-control select {
+  padding: 11px 14px;
+  border: 1px solid #dce9eb;
+  border-radius: 12px;
+  background: #fff;
+  color: #173e4d;
+  outline: none;
+  font: inherit;
+}
+
+.india-filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 34px;
+}
+
+.india-filter-list button {
+  padding: 11px 19px;
+  border: 1px solid #dce9eb;
+  border-radius: 30px;
+  background: #fff;
+  color: #55717b;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.india-filter-list button:hover,
+.india-filter-list button.active {
+  border-color: #1d7180;
+  background: #1d7180;
+  color: #fff;
+  box-shadow: 0 7px 18px rgba(29, 113, 128, 0.18);
+}
+
+.india-destination-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.india-destination-card {
+  overflow: hidden;
+  border: 1px solid rgba(207, 226, 230, 0.8);
+  border-radius: 23px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 12px 35px rgba(31, 77, 88, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.india-destination-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 20px 42px rgba(31, 77, 88, 0.14);
+}
+
+.india-card-image {
+  position: relative;
+  height: 235px;
+  overflow: hidden;
+  background: #dcebed;
+}
+
+.india-card-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.india-destination-card:hover .india-card-image img {
+  transform: scale(1.06);
+}
+
+.india-card-region {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  padding: 8px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #1a5260;
+  font-size: 11px;
+  font-weight: 800;
+  backdrop-filter: blur(8px);
+}
+
+.india-card-content {
+  padding: 23px;
+}
+
+.india-card-category {
+  color: #b28a4e;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.india-card-content h3 {
+  margin: 9px 0 11px;
+  color: #173e4d;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.india-card-content p {
+  min-height: 78px;
+  margin: 0;
+  color: #71858c;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.india-card-places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 17px 0 20px;
+}
+
+.india-card-places span {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #eef6f6;
+  color: #426873;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.india-card-content a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #176b7b;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.india-card-content a:hover {
+  color: #b28a4e;
+}
+
+.india-destination-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 65px;
+  padding: 38px 42px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 25px;
+  background: linear-gradient(120deg, #e5f2f3, #f7f4eb);
+  box-shadow: 0 12px 35px rgba(31, 77, 88, 0.07);
+}
+
+.india-destination-cta h2 {
+  margin: 0 0 9px;
+  color: #173e4d;
+  font-size: 27px;
+}
+
+.india-destination-cta p {
+  margin: 0;
+  color: #6c8289;
+  line-height: 1.7;
+}
+
+.india-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.india-cta-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 19px;
+  border-radius: 30px;
+  background: #1d7180;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: 0.25s ease;
+}
+
+.india-cta-actions a:hover {
+  transform: translateY(-3px);
+  background: #155765;
+}
+
+.india-cta-actions a:last-child {
+  background: #fff;
+  color: #1d7180;
+  border: 1px solid #d3e5e7;
+}
+
+.india-no-results {
+  grid-column: 1 / -1;
+  padding: 45px 20px;
+  border: 1px dashed #cbdfe2;
+  border-radius: 18px;
+  color: #6c8289;
+  text-align: center;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .india-destination-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .india-explore-hero {
+    min-height: 530px;
+  }
+
+  .india-destination-cta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .india-explore-hero {
+    min-height: 520px;
+    border-radius: 0 0 24px 24px;
+    background-position: 58% center;
+  }
+
+  .india-explore-content {
+    width: 88%;
+    margin-top: 95px;
+  }
+
+  .india-explore-content h1 {
+    font-size: 43px;
+    letter-spacing: -1.5px;
+  }
+
+  .india-explore-content p {
+    font-size: 14px;
+  }
+
+  .india-hero-caption {
+    right: 6%;
+    bottom: 18px;
+    font-size: 10px;
+  }
+
+  .india-destination-directory {
+    width: 88%;
+    margin-top: 50px;
+  }
+
+  .india-directory-heading h2 {
+    font-size: 30px;
+  }
+
+  .india-directory-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .india-search-box {
+    width: auto;
+  }
+
+  .india-sort-control {
+    justify-content: space-between;
+  }
+
+  .india-filter-list {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .india-filter-list button {
+    padding: 9px 13px;
+    font-size: 11px;
+  }
+
+  .india-destination-grid {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+
+  .india-card-image {
+    height: 225px;
+  }
+
+  .india-card-content {
+    padding: 20px;
+  }
+
+  .india-card-content p {
+    min-height: auto;
+  }
+
+  .india-destination-cta {
+    margin-top: 42px;
+    padding: 27px 22px;
+  }
+
+  .india-destination-cta h2 {
+    font-size: 23px;
+  }
+
+  .india-cta-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .india-cta-actions a {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* =========================================
+   FLOATING WHATSAPP BUTTON
+========================================= */
+
+.whatsapp-float {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50px;
+  background: linear-gradient(135deg, #25d366, #16a34a);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(22, 163, 74, 0.3);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 32px rgba(22, 163, 74, 0.4);
+}
+
+.whatsapp-float svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .whatsapp-float {
+    right: 16px;
+    bottom: 16px;
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .whatsapp-float span {
+    display: none;
   }
 }

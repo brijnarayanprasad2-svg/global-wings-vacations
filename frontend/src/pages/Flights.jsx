@@ -1,4 +1,5 @@
-import { useState } from "react";
+
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   Plane,
@@ -31,10 +32,17 @@ function Flights() {
   const [bookingReference, setBookingReference] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
+  const enquiryRef = useRef(null);
+
+  const scrollToEnquiry = () => {
+    enquiryRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
   const travellerCount =
-    travellers === "6+ Travellers"
-      ? 6
-      : Number.parseInt(travellers, 10);
+    travellers === "6+ Travellers" ? 6 : Number.parseInt(travellers, 10);
 
   const handleEnquiry = async (event) => {
     event.preventDefault();
@@ -86,7 +94,6 @@ function Flights() {
 
   return (
     <main className="flights-page">
-
       {/* HERO */}
       <section className="flights-hero">
         <div className="flights-hero-overlay" />
@@ -103,16 +110,23 @@ function Flights() {
           </span>
 
           <h1>
-            The World Is
+            India Is
             <span> Just One Flight Away.</span>
           </h1>
 
           <p>
-            Discover the freedom of flying. Explore destinations,
+            Discover the freedom of flying. Explore destinations across India,
             plan your journey and let us help you find the right flight.
           </p>
 
-          <a href="#flight-search" className="flights-hero-btn">
+          <a
+            href="#flight-search"
+            className="flights-hero-btn"
+            onClick={(event) => {
+              event.preventDefault();
+              scrollToEnquiry();
+            }}
+          >
             Explore Flights <ArrowRight size={18} />
           </a>
         </motion.div>
@@ -124,15 +138,24 @@ function Flights() {
       </section>
 
       {/* BOOKING FORM */}
-      <section className="flight-search-section" id="flight-search">
+      <section
+        className="flight-search-section"
+        id="flight-search"
+        ref={enquiryRef}
+        style={{ scrollMarginTop: "110px" }}
+      >
         <div className="flight-search-heading">
-          <span className="flights-section-tag">
-            PLAN YOUR NEXT JOURNEY
-          </span>
-          <h2>Where Would You Like to Fly?</h2>
+          <span className="flights-section-tag">PLAN YOUR NEXT JOURNEY</span>
+
+          <h2>
+            {tripType === "round"
+              ? "Plan Your Round Trip"
+              : "Plan Your One-Way Journey"}
+          </h2>
+
           <p>
-            Share your travel details and our team will assist you
-            with suitable flight options.
+            Tell us your departure city, destination and travel dates. Our team
+            will help you explore suitable flight options across India.
           </p>
         </div>
 
@@ -164,7 +187,9 @@ function Flights() {
 
           <div className="flight-form-grid">
             <label className="flight-field">
-              <span><MapPin size={16} /> FROM</span>
+              <span>
+                <MapPin size={16} /> FROM
+              </span>
               <input
                 type="text"
                 placeholder="Departure city or airport"
@@ -175,7 +200,9 @@ function Flights() {
             </label>
 
             <label className="flight-field">
-              <span><MapPin size={16} /> TO</span>
+              <span>
+                <MapPin size={16} /> TO
+              </span>
               <input
                 type="text"
                 placeholder="Destination city or airport"
@@ -186,7 +213,9 @@ function Flights() {
             </label>
 
             <label className="flight-field">
-              <span><CalendarDays size={16} /> DEPARTURE</span>
+              <span>
+                <CalendarDays size={16} /> DEPARTURE
+              </span>
               <input
                 type="date"
                 value={travelDate}
@@ -198,7 +227,9 @@ function Flights() {
 
             {tripType === "round" && (
               <label className="flight-field">
-                <span><CalendarDays size={16} /> RETURN</span>
+                <span>
+                  <CalendarDays size={16} /> RETURN
+                </span>
                 <input
                   type="date"
                   value={returnDate}
@@ -210,7 +241,9 @@ function Flights() {
             )}
 
             <label className="flight-field">
-              <span><Users size={16} /> TRAVELLERS</span>
+              <span>
+                <Users size={16} /> TRAVELLERS
+              </span>
               <select
                 value={travellers}
                 onChange={(event) => setTravellers(event.target.value)}
@@ -228,7 +261,10 @@ function Flights() {
           {/* CUSTOMER DETAILS */}
           <div className="flight-customer-details">
             <h3>Contact Details</h3>
-            <p>Enter your details so our team can contact you.</p>
+            <p>
+              Share your contact information so our team can assist you with
+              your flight enquiry.
+            </p>
 
             <div className="flight-form-grid">
               <label className="flight-field">
@@ -301,8 +337,8 @@ function Flights() {
           </button>
 
           <p className="flight-form-note">
-            No online payment required. Our team will contact you
-            regarding available flight options.
+            No online payment required. Our team will contact you regarding
+            suitable flight options.
           </p>
         </form>
       </section>
@@ -310,13 +346,11 @@ function Flights() {
       {/* SERVICES */}
       <section className="flight-services">
         <div className="flight-services-heading">
-          <span className="flights-section-tag">
-            EXPLORE THE POSSIBILITIES
-          </span>
+          <span className="flights-section-tag">EXPLORE THE POSSIBILITIES</span>
           <h2>Flights for Every Journey.</h2>
           <p>
-            Whether you are travelling across India or exploring
-            the world, we are here to assist.
+            Whether you are travelling across India for leisure or business,
+            we are here to assist.
           </p>
         </div>
 
@@ -331,8 +365,8 @@ function Flights() {
             <span>EXPLORE INDIA</span>
             <h3>Domestic Flights</h3>
             <p>
-              Plan convenient journeys between cities and
-              destinations across India.
+              Plan convenient journeys between cities and destinations across
+              India.
             </p>
           </motion.article>
 
@@ -343,11 +377,10 @@ function Flights() {
             <div className="flight-service-icon">
               <Globe2 size={27} />
             </div>
-            <span>DISCOVER THE WORLD</span>
-            <h3>International Flights</h3>
+            <span>DISCOVER INDIA</span>
+            <h3>Explore Indian Destinations</h3>
             <p>
-              Explore international destinations and plan
-              your next overseas adventure.
+              Discover flight connections to destinations across India.
             </p>
           </motion.article>
 
@@ -361,8 +394,8 @@ function Flights() {
             <span>TRAVEL WITH PURPOSE</span>
             <h3>Business Travel</h3>
             <p>
-              Get assistance with flight arrangements for
-              business trips and professional travel.
+              Get assistance with flight arrangements for business trips and
+              professional travel.
             </p>
           </motion.article>
         </div>
@@ -371,9 +404,7 @@ function Flights() {
       {/* WHY CHOOSE US */}
       <section className="flight-benefits">
         <div className="flight-benefits-heading">
-          <span className="flights-section-tag">
-            TRAVEL WITH CONFIDENCE
-          </span>
+          <span className="flights-section-tag">TRAVEL WITH CONFIDENCE</span>
           <h2>Your Journey Matters to Us.</h2>
         </div>
 
@@ -382,8 +413,7 @@ function Flights() {
             <ShieldCheck size={25} />
             <h3>Personal Assistance</h3>
             <p>
-              Get support while exploring flight options
-              suited to your journey.
+              Get support while exploring flight options suited to your journey.
             </p>
           </div>
 
@@ -391,8 +421,7 @@ function Flights() {
             <Globe2 size={25} />
             <h3>Wide Travel Choices</h3>
             <p>
-              Explore domestic and international travel
-              possibilities in one place.
+              Explore destinations across India and plan your journey.
             </p>
           </div>
 
@@ -400,8 +429,7 @@ function Flights() {
             <Headphones size={25} />
             <h3>Friendly Support</h3>
             <p>
-              Our team is here to assist with your
-              travel-related enquiries.
+              Our team is here to assist with your travel-related enquiries.
             </p>
           </div>
         </div>
@@ -409,18 +437,23 @@ function Flights() {
 
       {/* FINAL CTA */}
       <section className="flights-cta">
-        <span>YOUR NEXT ADVENTURE AWAITS</span>
+        <span>YOUR NEXT JOURNEY AWAITS</span>
         <h2>Ready to Take Off?</h2>
         <p>
-          Tell us where you want to go. Let's make your
-          next journey a memorable one.
+          Tell us where you want to go. Let's make your next journey a memorable
+          one.
         </p>
 
-        <a href="#flight-search">
+        <a
+          href="#flight-search"
+          onClick={(event) => {
+            event.preventDefault();
+            scrollToEnquiry();
+          }}
+        >
           Plan Your Flight <ArrowRight size={18} />
         </a>
       </section>
-
     </main>
   );
 }
